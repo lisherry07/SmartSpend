@@ -35,9 +35,8 @@ Required monthly contribution = (target − already saved) ÷ months, summed ove
 This is a cautious, maximin-style rule. It is not a payoff-table analysis or a linear/integer program.
 
 ## Data
-- `data/sample_student_transactions.csv` — two fictional entries that appear on first use.
-- `data/simulated_history.csv` — the 14-month **simulated** history as of 2026-12-12.
-- `data/generate_simulated_history.js` — rebuilds that CSV (`node data/generate_simulated_history.js`; needs Node.js, only for this step).
+- "data/simulated_history.csv" — the 14-month **simulated** history as of 2026-12-12.
+- "data/generate_simulated_history.js" — rebuilds that CSV ("node data/generate_simulated_history.js"; needs Node.js, only for this step).
 
 The website generates the 14 months before the current month, so dates move forward if it is opened later.
 
@@ -47,5 +46,6 @@ The website generates the 14 months before the current month, so dates move forw
 - Clearing browser data removes entries. CSV export exists; CSV import does not.
 
 ## Files
-- `index.html` — complete website (HTML, CSS, JavaScript; no dependencies).
-- `chatlog` — shows the ChatGPT prompts that were used to create Smart Spend.
+- "index.html" — complete website (HTML, CSS, JavaScript; no dependencies).
+- "simulated_history.csv" — the simulated data that displays when you click "Load 14 months of simulated history".
+- "AI Chat Log" — shows the ChatGPT prompts that were used to create Smart Spend.
