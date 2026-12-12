@@ -2,9 +2,9 @@
 
 ## Project overview
 SmartSpend is a student-focused daily money tracker and savings planner. It has three tabs:
-1. **Overview** — monthly totals, plus a savings chart showing your past balance and a forecast. View the past 1 month, 6 months, 1 year, or all history (Max).
-2. **My monthly numbers** — a daily transaction ledger with custom categories, month filter, next-month run-rate estimate, delete, and CSV export.
-3. **Savings goals** — monthly contribution needed for each goal, checked against the selected month's surplus and against the forecast.
+1. **Overview** - monthly totals, plus a savings chart showing your past balance and a forecast. View the past 1 month, 6 months, 1 year, or all history (Max).
+2. **My monthly numbers** - a daily transaction ledger with custom categories, month filter, next-month run-rate estimate, delete, and CSV export.
+3. **Savings goals** - monthly contribution needed for each goal, checked against the selected month's surplus and against the forecast.
 
 ## How to run
 1. Open the website linked in the AI Project Report.
@@ -35,8 +35,8 @@ Required monthly contribution = (target − already saved) ÷ months, summed ove
 This is a cautious, maximin-style rule. It is not a payoff-table analysis or a linear/integer program.
 
 ## Data
-- "data/simulated_history.csv" — the 14-month **simulated** history as of 2026-12-12.
-- "data/generate_simulated_history.js" — rebuilds that CSV ("node data/generate_simulated_history.js"; needs Node.js, only for this step).
+- "data/simulated_history.csv" - the 14-month **simulated** history as of 2026-12-12.
+- "data/generate_simulated_history.js" - rebuilds that CSV ("node data/generate_simulated_history.js"; needs Node.js, only for this step).
 
 The website generates the 14 months before the current month, so dates move forward if it is opened later.
 
@@ -46,6 +46,6 @@ The website generates the 14 months before the current month, so dates move forw
 - Clearing browser data removes entries. CSV export exists; CSV import does not.
 
 ## Files
-- "index.html" — complete website (HTML, CSS, JavaScript; no dependencies).
-- "simulated_history.csv" — the simulated data that displays when you click "Load 14 months of simulated history".
-- "AI Chat Log" — shows the ChatGPT prompts that were used to create Smart Spend.
+- "index.html" - complete website (HTML, CSS, JavaScript; no dependencies).
+- "simulated_history.csv" - the simulated data that displays when you click "Load 14 months of simulated history".
+- "AI Chat Log" - shows the ChatGPT prompts that were used to create Smart Spend.
