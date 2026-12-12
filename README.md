@@ -36,7 +36,6 @@ This is a cautious, maximin-style rule. It is not a payoff-table analysis or a l
 
 ## Data
 - "data/simulated_history.csv" - the 14-month **simulated** history as of 2026-12-12.
-- "data/generate_simulated_history.js" - rebuilds that CSV ("node data/generate_simulated_history.js"; needs Node.js, only for this step).
 
 The website generates the 14 months before the current month, so dates move forward if it is opened later.
 
