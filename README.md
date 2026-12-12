@@ -1,4 +1,4 @@
-# SmartSpend — TO 301 Optional AI Project
+# TO 301 AI Project: SmartSpend
 
 ## Project overview
 SmartSpend is a student-focused daily money tracker and savings planner. It has three tabs:
