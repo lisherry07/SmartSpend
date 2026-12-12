@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartSpend | Student Financial Planner</title>
+<style>
+:root{--ink:#213547;--muted:#687887;--mint:#dff4e9;--green:#17865b;--blue:#e4f0ff;--paper:#f7faf8;--white:#fff;--line:#e4ebe7;--shadow:0 8px 24px rgba(37,73,57,.07);--red:#b84b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(110deg,#e0f5e9,#e7f1ff);padding:25px max(22px,calc((100vw - 1080px)/2));border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:25px;font-weight:850;letter-spacing:-.8px}.brand span{color:var(--green)}.tag{color:#557166;font-size:13px}
+main{max-width:1080px;margin:22px auto;padding:0 20px 55px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:20px 0}
+h1{font-size:27px;margin:0 0 4px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0}.nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.nav button,.btn{border:0;border-radius:12px;padding:10px 15px;background:#edf3ef;color:#426052;font-weight:700;cursor:pointer}.nav button.active,.btn.primary{background:var(--green);color:white}.btn.secondary{background:var(--blue);color:#315a83}.btn.danger{background:#fff0ef;color:#994747}.btn:focus,input:focus{outline:3px solid #a8d9c2;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:15px}.metric{font-size:27px;font-weight:800;letter-spacing:-.7px;margin-top:3px;overflow-wrap:anywhere}.label{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:750}.positive{color:var(--green)}.negative{color:var(--red)}.small{font-size:12px;color:var(--muted)}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:var(--mint);color:#26734f;font-size:11px;font-weight:750}
+.page{display:none}.page.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}.field input{width:100%;padding:10px;border:1px solid #dce6df;border-radius:10px;background:white;color:var(--ink)}
+.notice{background:#eff8f2;border:1px solid #d6ecdf;border-radius:13px;padding:13px;color:#38634e;font-size:13px}.warning{background:#fff1ef;border-color:#f0d3cf;color:#914747}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.category-row{display:grid;grid-template-columns:minmax(130px,1fr) minmax(120px,180px) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.category-row input{width:100%;padding:9px;border:1px solid #dce6df;border-radius:9px}.category-head{display:grid;grid-template-columns:minmax(130px,1fr) minmax(120px,180px) auto;gap:10px;padding:5px 0;color:var(--muted);font-size:11px;text-transform:uppercase;font-weight:750}
+canvas{width:100%;height:250px;display:block}.goal{background:#f4f8ff;border-radius:14px;padding:14px;margin:10px 0}.progress{height:9px;background:#e1e9f0;border-radius:10px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:#5b9bd5}
+.ranges{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0 8px}.ranges button{padding:6px 12px;font-size:12px}.ranges button.active{background:var(--green);color:white}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0}.legend i{display:inline-block;width:18px;height:0;border-top:3px solid var(--green);vertical-align:middle;margin-right:6px}.legend i.fc{border-top:3px dashed #3f7fb5}.legend i.band{height:10px;border:0;background:#d9e9f7}
+.modelgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.modelgrid .metric{font-size:19px}details{margin-top:8px;font-size:13px}summary{cursor:pointer;font-weight:700;color:#426052}
+@media(max-width:520px){.modelgrid{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{padding:0 13px}.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.category-row,.category-head{grid-template-columns:minmax(90px,1fr) minmax(90px,130px) auto}.card{padding:14px}.metric{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">smart<span>spend</span> ✦</div><div class="tag">A friendlier way to plan your money</div></div><div class="pill">STUDENT FINANCIAL PLANNER</div></div></header>
+<main>
+<div class="welcome"><div><h1>Make your money work for you.</h1><p class="sub">Track what comes in, understand what goes out, and plan toward goals.</p></div><span class="small">Your entries are saved in this browser on this device.</span></div>
+<div class="nav" role="tablist" aria-label="SmartSpend sections">
+<button class="active" data-page="overview" role="tab" aria-selected="true">Overview</button>
+<button data-page="inputs" role="tab" aria-selected="false">My monthly numbers</button>
+<button data-page="goals" role="tab" aria-selected="false">Savings goals</button>
+</div>
+
+<section id="overview" class="page active">
+<div class="grid">
+<div class="card"><div class="label">Total costs (selected month)</div><div class="metric" id="ovCosts">$1,550</div><div class="small">All spending categories combined</div></div>
+<div class="card"><div class="label">Current savings</div><div class="metric" id="ovSavings">$1,350</div><div class="small">Your savings balance today</div></div>
+<div class="card"><div class="label">Savings rate</div><div class="metric" id="ovRate">22.5%</div><div class="small">Monthly surplus ÷ total monthly inflows</div></div>
+<div class="card"><div class="label">Available to save</div><div class="metric positive" id="ovAvailable">$450</div><div class="small">Monthly income and support minus costs</div></div>
+</div>
+<div class="card"><h2>Your savings progression</h2><p class="sub">Your balance history from logged transactions, followed by a forecast learned from your completed months.</p>
+<div class="ranges" role="group" aria-label="History range"><button class="btn" data-range="1M">1 month</button><button class="btn active" data-range="6M">6 months</button><button class="btn" data-range="1Y">1 year</button><button class="btn" data-range="MAX">Max</button></div>
+<div class="legend"><span><i></i>History</span><span><i class="fc"></i>Forecast</span><span><i class="band"></i>Typical error range</span></div>
+<canvas id="savingsChart" width="900" height="280" role="img" aria-label="Chart of past savings balance and forecast savings balance"></canvas>
+<div id="projectionNote" class="small"></div>
+<div class="modelgrid">
+<div><div class="label">Predicted net next month</div><div class="metric" id="fcNet">—</div></div>
+<div><div class="label">Method in use</div><div class="metric" id="fcMethod">—</div></div>
+<div><div class="label">History learned from</div><div class="metric" id="fcMonths">0 months</div></div>
+</div>
+<div class="small" id="fcQuality"></div>
+<details><summary>How the model chose its method</summary><div id="fcBacktest"></div></details>
+<div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px"><button class="btn secondary" id="demoButton" onclick="toggleDemo()">Load 14 months of simulated history</button><span class="small" id="demoNote">New here? Try the model with clearly labeled fictional data. You can remove it at any time.</span></div>
+</div>
+<div class="card"><h2>Monthly snapshot</h2><div id="overviewMessage" class="notice">Log daily income and spending in My monthly numbers to see your personal overview.</div><p class="small" style="margin-bottom:0">Overview is read-only. To add or edit transactions, use the “My monthly numbers” tab.</p></div>
+</section>
+
+<section id="inputs" class="page">
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><h2>Log your daily transactions</h2><p class="sub">Record money as it comes in or goes out. Each entry is assigned a date, type, category, and amount.</p></div>
+    <span class="pill">Saved in this browser</span>
+  </div>
+  <div class="formgrid" style="margin-top:15px">
+    <div class="field"><label for="txDate">Date</label><input id="txDate" type="date" value="2026-12-11"></div>
+    <div class="field"><label for="txType">Transaction type</label><select id="txType"><option value="income">Income</option><option value="expense" selected>Expense</option></select></div>
+    <div class="field"><label for="txCategory">Category</label><select id="txCategory"></select></div>
+    <div class="field"><label for="txAmount">Amount ($)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 30"></div>
+    <div class="field"><label for="txHours">Hours worked (optional)</label><input id="txHours" type="number" min="0" step="0.25" placeholder="e.g. 2"></div>
+    <div class="field"><label for="txNote">Description (optional)</label><input id="txNote" type="text" placeholder="e.g. Dinner with friends"></div>
+  </div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:13px">
+    <button class="btn primary" onclick="addTransaction()">＋ Add transaction</button>
+    <button class="btn secondary" onclick="addCategory()">＋ Add category</button>
+    <span class="small">Examples: Job income, parental support, food, rent, transportation.</span>
+  </div>
+  <div id="categoryForm" hidden style="margin-top:12px">
+    <div style="display:flex;gap:9px;align-items:end;flex-wrap:wrap">
+      <div class="field" style="min-width:220px"><label for="newCategory" id="newCategoryLabel">New category name</label><input id="newCategory" type="text" maxlength="40" placeholder="e.g. Tutoring"></div>
+      <button class="btn primary" onclick="saveCategory()">Save category</button>
+      <button class="btn" onclick="closeCategoryForm()">Cancel</button>
+    </div>
+  </div>
+  <div id="txMessage" class="small" role="status" style="margin-top:9px"></div>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><h2>Monthly numbers</h2><p class="sub">Choose a month to see all logged transactions and the totals calculated from them.</p></div>
+    <div class="field" style="min-width:160px"><label for="monthFilter">Month</label><input id="monthFilter" type="month" value="2026-12"></div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div><div class="label">Total income</div><div class="metric positive" id="monthIncome">$0</div></div>
+    <div><div class="label">Total spending</div><div class="metric" id="monthExpenses">$0</div></div>
+    <div><div class="label">Net for month</div><div class="metric" id="monthNet">$0</div></div>
+    <div><div class="label">Savings rate</div><div class="metric" id="monthRate">0.0%</div></div>
+  </div>
+  <div id="monthMessage" class="notice" style="margin-top:14px">Your monthly totals will be calculated from your transactions.</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px">
+    <h3 style="margin:0">Transaction history</h3>
+    <button class="btn secondary" onclick="downloadTransactions()">Export all transactions (CSV)</button>
+  </div>
+  <div style="overflow-x:auto;margin-top:7px">
+    <table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Hours</th><th>Amount</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table>
+  </div>
+  <div class="small" id="transactionCount" style="margin-top:8px"></div>
+</div>
+
+<div class="card">
+  <h2>Next-month forecast</h2>
+  <p class="sub">A simple run-rate estimate based on the selected month's average daily income and spending.</p>
+  <div class="grid" style="margin-top:14px">
+    <div><div class="label">Forecast income</div><div class="metric positive" id="forecastIncome">$0</div></div>
+    <div><div class="label">Forecast spending</div><div class="metric" id="forecastExpenses">$0</div></div>
+    <div><div class="label">Forecast net savings</div><div class="metric" id="forecastNet">$0</div></div>
+    <div><div class="label">Forecast savings rate</div><div class="metric" id="forecastRate">0.0%</div></div>
+  </div>
+  <p class="small" id="forecastExplanation" style="margin-bottom:0"></p>
+</div>
+
+<div class="card">
+  <h2>Current savings balance</h2>
+  <p class="sub">Enter the amount you have saved as of today. The Overview chart works backward from it using your logged transactions. This is separate from transaction income.</p>
+  <div class="field" style="max-width:250px;margin-top:12px"><label for="currentSavings">Current savings balance ($)</label><input id="currentSavings" type="number" min="0" step="0.01" value="1350"></div>
+</div>
+</section>
+
+<section id="goals" class="page">
+<div class="two">
+<div class="card"><h2>Make a savings goal happen</h2><p class="sub">Set a target and timeline. SmartSpend calculates the monthly contribution needed and checks whether it fits your available monthly surplus.</p>
+<div class="formgrid">
+<div class="field"><label for="goalName">Goal name</label><input id="goalName" value="Summer trip"></div>
+<div class="field"><label for="goalTarget">Target amount ($)</label><input id="goalTarget" type="number" min="1" step="0.01" value="2000"></div>
+<div class="field"><label for="goalSaved">Already saved for this goal ($)</label><input id="goalSaved" type="number" min="0" step="0.01" value="500"></div>
+<div class="field"><label for="goalMonths">Months to reach goal</label><input id="goalMonths" type="number" min="1" value="6"></div>
+</div><button class="btn primary" style="margin-top:12px" onclick="addGoal()">Add / update goal</button><div id="goalMessage" class="small" role="status" style="margin-top:9px"></div><div id="goalList"></div></div>
+<div class="card"><h2>Can your budget support it?</h2><div id="goalCheck" class="notice">Add a goal to see whether the required monthly contribution fits your current surplus.</div><div id="goalDecision" style="margin-top:12px"></div><h3 style="margin-top:18px">Forecast check for next month</h3><div id="goalForecast" class="notice">Log some history to get a forecast-based recommendation.</div></div>
+</div>
+<div class="card"><h2>How SmartSpend makes the decision</h2><p class="sub">It compares the total monthly contribution required across your goals with the positive monthly amount left after costs. If the required amount is larger, the goals do not fit the current budget without a longer timeline, lower target, or lower costs / higher income. If your monthly balance is negative, it flags that shortfall before suggesting new savings contributions. The forecast check then applies the same question to next month’s predicted surplus, and suggests a cautious amount based on the low end of the forecast range.</p></div>
+</section>
+<footer>SmartSpend prototype · Entries are saved locally in this browser and are not sent to a bank or server · Educational planning tool, not financial advice.</footer>
+</main>
+<script>
+const STORAGE_KEY="smartspend_transactions_v2";
+const incomeCategories=["Job","Parent support","Scholarship","Other income"];
+const expenseCategories=["Food","Housing","Transportation","Entertainment","Shopping","Books & supplies","Utilities","Health","Other expense"];
+let categories={income:[...incomeCategories],expense:[...expenseCategories]};
+let transactions=[
+ {id:1,date:"2026-12-06",type:"income",category:"Job",amount:30,hours:2,note:"Worked 2 hours"},
+ {id:2,date:"2026-12-06",type:"expense",category:"Food",amount:10,hours:"",note:"Dinner with friends"}
+];
+let nextId=3, goals=[{name:"Summer trip",target:2000,saved:500,months:6}];
+const money=n=>(n<0?"−":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const todayISO=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+function escapeHTML(s){return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({transactions,categories,nextId,goals,currentSavings:num("currentSavings")}))}catch(e){say("txMessage","This browser is blocking storage, so changes will be lost when the page closes.",true)}}
+function load(){try{let d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(d){if(Array.isArray(d.transactions))transactions=d.transactions;if(d.categories)categories=d.categories;if(d.nextId)nextId=d.nextId;if(Array.isArray(d.goals))goals=d.goals;if(Number.isFinite(d.currentSavings))document.getElementById("currentSavings").value=d.currentSavings}}catch(e){}}
+function updateCategoryOptions(){let type=document.getElementById("txType").value,sel=document.getElementById("txCategory"),prior=sel.value;sel.innerHTML=categories[type].map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");if(categories[type].includes(prior))sel.value=prior}
+function say(id,text,isError){let el=document.getElementById(id);el.textContent=text;el.classList.toggle("negative",!!isError)}
+function addCategory(){let type=document.getElementById("txType").value;document.getElementById("newCategoryLabel").textContent=`New ${type} category name`;document.getElementById("categoryForm").hidden=false;say("txMessage","");document.getElementById("newCategory").focus()}
+function closeCategoryForm(){document.getElementById("categoryForm").hidden=true;document.getElementById("newCategory").value=""}
+function saveCategory(){let type=document.getElementById("txType").value,name=document.getElementById("newCategory").value.trim();if(!name){say("txMessage","Type a name for the category first.",true);return}let existing=categories[type].find(c=>c.toLowerCase()===name.toLowerCase());if(!existing)categories[type].push(name);updateCategoryOptions();document.getElementById("txCategory").value=existing||name;closeCategoryForm();say("txMessage",existing?`“${existing}” already exists and is now selected.`:`Added “${name}” to ${type} categories.`);save()}
+function addTransaction(){let date=document.getElementById("txDate").value,type=document.getElementById("txType").value,category=document.getElementById("txCategory").value,amount=Number(document.getElementById("txAmount").value),hours=document.getElementById("txHours").value,note=document.getElementById("txNote").value.trim();if(!date){say("txMessage","Please select a transaction date.",true);return}if(!Number.isFinite(amount)||amount<=0){say("txMessage","Please enter an amount greater than zero.",true);return}transactions.push({id:nextId++,date,type,category,amount,hours:hours===""?"":Math.max(0,Number(hours)||0),note});document.getElementById("txAmount").value="";document.getElementById("txHours").value="";document.getElementById("txNote").value="";document.getElementById("monthFilter").value=date.slice(0,7);say("txMessage",`Added ${money(amount)} ${type} under ${category} on ${date}.`);save();updateAll()}
+function deleteTransaction(id,btn){if(!btn.dataset.armed){btn.dataset.armed="1";btn.textContent="Delete?";setTimeout(()=>{delete btn.dataset.armed;btn.textContent="×"},4000);return}transactions=transactions.filter(t=>t.id!==id);say("txMessage","Transaction deleted.");save();updateAll()}
+function filteredTransactions(){let m=document.getElementById("monthFilter").value;return transactions.filter(t=>t.date.slice(0,7)===m).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)}
+function sums(list){return list.reduce((s,t)=>{if(t.type==="income")s.income+=Number(t.amount)||0;else s.expenses+=Number(t.amount)||0;return s},{income:0,expenses:0})}
+function monthDays(month){let [y,m]=month.split("-").map(Number);return new Date(y,m,0).getDate()}
+function daysElapsed(month){let [y,m]=month.split("-").map(Number),now=new Date(),current=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;if(month===current)return now.getDate();return monthDays(month)}
+function nextMonthString(month){let [y,m]=month.split("-").map(Number);let d=new Date(y,m,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}
+function setMetric(id,value){let el=document.getElementById(id);el.textContent=value;el.classList.toggle("negative",value.startsWith("−")||value.startsWith("-"));el.classList.toggle("positive",!el.classList.contains("negative"))}
+function updateMonthly(){let month=document.getElementById("monthFilter").value,list=filteredTransactions(),s=sums(list),net=s.income-s.expenses,rate=s.income?net/s.income*100:0;
+document.getElementById("monthIncome").textContent=money(s.income);document.getElementById("monthExpenses").textContent=money(s.expenses);setMetric("monthNet",money(net));document.getElementById("monthRate").textContent=rate.toFixed(1)+"%";
+document.getElementById("monthMessage").textContent=net>=0?`For ${month}, you logged ${money(s.income)} in income and ${money(s.expenses)} in spending. Your net amount available to save is ${money(net)}.`:`For ${month}, your spending is ${money(-net)} greater than your logged income. Review your expenses or income before setting new savings commitments.`;
+document.getElementById("transactionRows").innerHTML=list.length?list.map(t=>`<tr><td>${escapeHTML(t.date)}</td><td><span class="pill" style="${t.type==="expense"?"background:#fff0ef;color:#984b4b":""}">${t.type==="income"?"Income":"Expense"}</span></td><td>${escapeHTML(t.category)}</td><td>${escapeHTML(t.note||"—")}</td><td>${t.hours!==""&&t.hours!=null?escapeHTML(t.hours)+" h":"—"}</td><td class="${t.type==="income"?"positive":"negative"}">${t.type==="income"?"+":"−"}${money(Number(t.amount)||0).replace("−","")}</td><td><button class="btn danger" style="padding:5px 8px" onclick="deleteTransaction(${t.id},this)" aria-label="Delete transaction">×</button></td></tr>`).join(""):`<tr><td colspan="7" class="small">No transactions logged for this month yet.</td></tr>`;
+document.getElementById("transactionCount").textContent=`${list.length} transaction${list.length===1?"":"s"} in ${month}.`;
+let elapsed=Math.max(1,daysElapsed(month)),daysNext=monthDays(nextMonthString(month)),fIncome=s.income/elapsed*daysNext,fExpenses=s.expenses/elapsed*daysNext,fNet=fIncome-fExpenses,fRate=fIncome?fNet/fIncome*100:0;
+document.getElementById("forecastIncome").textContent=money(fIncome);document.getElementById("forecastExpenses").textContent=money(fExpenses);setMetric("forecastNet",money(fNet));document.getElementById("forecastRate").textContent=fRate.toFixed(1)+"%";
+document.getElementById("forecastExplanation").textContent=`Estimated for ${nextMonthString(month)} by dividing the selected month's logged income and spending by ${elapsed} elapsed calendar days, then multiplying by ${daysNext} days. This assumes the observed daily pace continues; it is a simple baseline, not a guarantee. The Overview chart learns from your full history, so its figure can differ.`;
+return {month,s,net,rate,transactions:list,forecast:{income:fIncome,expenses:fExpenses,net:fNet,rate:fRate}};
+}
+function updateOverview(){let monthData=updateMonthly(),all=transactions,savings=num("currentSavings");document.getElementById("ovCosts").textContent=money(monthData.s.expenses);document.getElementById("ovSavings").textContent=money(savings);document.getElementById("ovRate").textContent=monthData.rate.toFixed(1)+"%";setMetric("ovAvailable",money(monthData.net));let msg=monthData.net>=0?`In ${monthData.month}, you logged ${money(monthData.s.income)} income and ${money(monthData.s.expenses)} in costs. You have ${money(monthData.net)} left after spending.`:`In ${monthData.month}, your logged costs exceed income by ${money(-monthData.net)}. Consider reviewing spending before making additional savings commitments.`;document.getElementById("overviewMessage").textContent=msg;
+renderHistory(savings);
+}
+/* ===== MODEL START: history-based forecast (pure functions) ===== */
+const HORIZON=6, MIN_TRAIN=3, SELECT_AT=6, ALPHA=0.3;
+const monthIdx=m=>{let [y,mo]=m.split("-").map(Number);return y*12+mo-1};
+const idxMonth=i=>`${Math.floor(i/12)}-${String(i%12+1).padStart(2,"0")}`;
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const signed=t=>(t.type==="income"?1:-1)*(Number(t.amount)||0);
+// One row per completed month. The current month is incomplete, so it is never used for training.
+function monthlyHistory(tx,today){
+  let past=tx.filter(t=>t.date<=today);if(!past.length)return [];
+  let first=past.reduce((m,t)=>t.date<m?t.date:m,past[0].date),totals={};
+  past.forEach(t=>{let m=t.date.slice(0,7);if(m<today.slice(0,7))totals[m]=(totals[m]||0)+signed(t)});
+  // A first month that starts after day 7 is only partly logged, so leave it out.
+  if(Number(first.slice(8,10))>7)delete totals[first.slice(0,7)];
+  return Object.keys(totals).sort().map(m=>({month:m,x:monthIdx(m),net:totals[m]}));
+}
+const METHODS={
+  "Long-run average":d=>mean(d.map(r=>r.net)),
+  "3-month average":d=>mean(d.slice(-3).map(r=>r.net)),
+  "Exponential smoothing":d=>d.slice(1).reduce((level,r)=>ALPHA*r.net+(1-ALPHA)*level,d[0].net),
+  "Linear trend":(d,x)=>{let mx=mean(d.map(r=>r.x)),my=mean(d.map(r=>r.net)),sxx=d.reduce((s,r)=>s+(r.x-mx)**2,0),b=sxx?d.reduce((s,r)=>s+(r.x-mx)*(r.net-my),0)/sxx:0,v=my+b*(x-mx),ys=d.map(r=>r.net);
+    return Math.min(Math.max(...ys),Math.max(Math.min(...ys),v))} // never extrapolate beyond observed months
+};
+// Rolling-origin backtest: predict each past month using only the months before it.
+function backtest(data,fn){let errors=[];for(let i=MIN_TRAIN;i<data.length;i++)errors.push(data[i].net-fn(data.slice(0,i),data[i].x));return errors}
+function buildForecast(tx,today){
+  let data=monthlyHistory(tx,today),n=data.length,now=monthIdx(today.slice(0,7));
+  if(!n){
+    let cur=tx.filter(t=>t.date<=today&&t.date.slice(0,7)===today.slice(0,7));if(!cur.length)return null;
+    let next=idxMonth(now+1).split("-").map(Number),net=cur.reduce((s,t)=>s+signed(t),0)/Number(today.slice(8,10))*new Date(next[0],next[1],0).getDate();
+    return {n:0,method:"Run-rate",path:Array(HORIZON).fill(net),sigma:null,mae:null,scores:[]};
+  }
+  let scores=Object.entries(METHODS).map(([name,fn])=>{let e=backtest(data,fn);return {name,fn,tests:e.length,mae:e.length?mean(e.map(Math.abs)):null,rmse:e.length?Math.sqrt(mean(e.map(v=>v*v))):null}});
+  let best=n>=SELECT_AT?scores.reduce((a,b)=>b.mae<a.mae-1e-9?b:a):scores[0];
+  let sigma=null;
+  if(best.tests>=3)sigma=best.rmse;
+  else if(n>=2){let m=mean(data.map(r=>r.net));sigma=Math.sqrt(data.reduce((s,r)=>s+(r.net-m)**2,0)/(n-1))}
+  return {n,method:best.name,path:Array.from({length:HORIZON},(_,h)=>best.fn(data,now+h+1)),sigma,mae:best.tests>=3?best.mae:null,tests:best.tests,scores:n>=SELECT_AT?scores:[]};
+}
+// Deterministic fictional ledger covering the 14 months before the current month.
+function simulatedHistory(today){
+  let seed=301,rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,out=[],now=monthIdx(today.slice(0,7));
+  for(let k=14;k>=1;k--){
+    let m=idxMonth(now-k),mo=Number(m.slice(5,7)),summer=mo>=6&&mo<=8;
+    let add=(day,type,category,amount,hours)=>out.push({date:`${m}-${String(day).padStart(2,"0")}`,type,category,amount:Math.round(amount*100)/100,hours:hours??"",note:"Simulated demo entry",sim:true});
+    add(1,"income","Parent support",400);add(2,"expense","Housing",650);
+    [5,19].forEach(d=>{let h=Math.round((summer?27:21)+rnd()*7);add(d,"income","Job",h*16,h)});
+    [3,8,13,18,23,27].forEach(d=>add(d,"expense","Food",35+rnd()*25));
+    add(9,"expense","Transportation",35+rnd()*30);add(12,"expense","Utilities",50+rnd()*25);
+    add(16,"expense","Entertainment",35+rnd()*70);add(24,"expense","Shopping",20+rnd()*80);
+    if(mo===1||mo===9){add(4,"income","Scholarship",300);add(6,"expense","Books & supplies",230+rnd()*60)}
+    if(mo===11||mo===12)add(21,"expense","Shopping",90+rnd()*60);
+  }
+  return out;
+}
+/* ===== MODEL END ===== */
+
+let range="6M";
+const dayNum=iso=>{let [y,m,d]=iso.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5};
+const monthsFrom=(iso,k)=>{let [y,m,d]=iso.split("-").map(Number),last=new Date(Date.UTC(y,m+k,0)).getUTCDate();return Date.UTC(y,m-1+k,Math.min(d,last))/864e5};
+// Past balances are worked backward from today's balance using logged transactions.
+function balanceHistory(current,today){
+  let past=transactions.filter(t=>t.date<=today).map(t=>({d:dayNum(t.date),v:signed(t)})),end=dayNum(today);
+  if(!past.length)return [{d:end,v:current}];
+  let first=Math.min(...past.map(t=>t.d))-1,months={"1M":1,"6M":6,"1Y":12}[range];
+  let start=months?Math.max(first,monthsFrom(today,-months)):first,byDay={};
+  past.forEach(t=>byDay[t.d]=(byDay[t.d]||0)+t.v);
+  let bal=current,pts=[];
+  for(let d=end;d>=start;d--){pts.push({d,v:bal});bal-=byDay[d]||0}
+  return pts.reverse();
+}
+function renderHistory(savings){
+  let today=todayISO(),fc=buildForecast(transactions,today),hist=balanceHistory(savings,today),h=range==="1M"?1:HORIZON;
+  let future=[{d:dayNum(today),v:savings,lo:savings,hi:savings}];
+  if(fc){let v=savings;for(let i=1;i<=h;i++){v+=fc.path[i-1];let e=(fc.sigma||0)*Math.sqrt(i);future.push({d:monthsFrom(today,i),v,lo:v-e,hi:v+e})}}
+  drawSavingsChart(hist,future);
+  let el=id=>document.getElementById(id),last=future[future.length-1];
+  if(fc)setMetric("fcNet",money(fc.path[0]));else{el("fcNet").textContent="—";el("fcNet").classList.remove("negative","positive")}
+  el("fcMethod").textContent=fc?fc.method:"—";
+  el("fcMonths").textContent=`${fc?fc.n:0} month${fc&&fc.n===1?"":"s"}`;
+  let note=fc?`Forecast balance in ${h} month${h===1?"":"s"}: ${money(last.v)}${fc.sigma!=null?` (typical range ${money(last.lo)} to ${money(last.hi)})`:""}. This is an estimate, not a guarantee.`:"Add transactions to start a forecast.";
+  if(hist.some(p=>p.v<0))note+=" Some past balances work out below $0: check your current savings balance or look for unlogged income.";
+  el("projectionNote").textContent=note;
+  let q;
+  if(!fc)q="The forecast improves as you log more complete months.";
+  else if(!fc.n)q="Very early estimate from this month’s daily pace. It will start learning once you have one complete month.";
+  else if(fc.n<SELECT_AT)q=`Using your average monthly net. After ${SELECT_AT} complete months, SmartSpend tests four methods against your own history and picks the most accurate.`;
+  else q=`In ${fc.tests} tests on past months, this method missed by ${money(fc.mae)} per month on average. It re-tests as new months are added.`;
+  el("fcQuality").textContent=q;
+  el("fcBacktest").innerHTML=fc&&fc.scores.length?`<table><thead><tr><th>Method</th><th>Average miss per month</th></tr></thead><tbody>${fc.scores.map(x=>`<tr><td>${x.name}${x.name===fc.method?" ✓":""}</td><td>${money(x.mae)}</td></tr>`).join("")}</tbody></table>`:`<p class="small">Method comparison starts after ${SELECT_AT} complete months of history.</p>`;
+  let demo=transactions.some(t=>t.sim);
+  el("demoButton").textContent=demo?"Remove simulated history":"Load 14 months of simulated history";
+  el("demoNote").textContent=demo?"SIMULATED DATA is included in these numbers. It is fictional, not your own history.":"New here? Try the model with clearly labeled fictional data. You can remove it at any time.";
+}
+function toggleDemo(){
+  if(transactions.some(t=>t.sim))transactions=transactions.filter(t=>!t.sim);
+  else simulatedHistory(todayISO()).forEach(t=>transactions.push({id:nextId++,...t}));
+  save();updateAll();
+}
+function drawSavingsChart(hist,future){
+  let cv=document.getElementById("savingsChart"),ctx=cv.getContext("2d"),w=cv.clientWidth||900,h=250,dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  let vals=[...hist.map(p=>p.v),...future.flatMap(p=>[p.lo,p.hi])],lo=Math.min(0,...vals),hi=Math.max(100,...vals),pad=(hi-lo)*.1;
+  if(lo<0)lo-=pad;hi+=pad;
+  let d0=hist[0].d,d1=Math.max(future[future.length-1].d,d0+1),x0=w<500?52:68,x1=w-14,y0=h-30,y1=16;
+  let x=d=>x0+(d-d0)/(d1-d0)*(x1-x0),y=v=>y0-(v-lo)/(hi-lo)*(y0-y1),short=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)).toLocaleString("en-US");
+  ctx.lineWidth=1;ctx.strokeStyle="#e4ebe7";ctx.fillStyle="#687887";ctx.font="12px sans-serif";ctx.textAlign="left";
+  for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;ctx.beginPath();ctx.moveTo(x0,y(v));ctx.lineTo(x1,y(v));ctx.stroke();ctx.fillText(short(v),4,y(v)+4)}
+  let ticks=w<500?3:6,fmt=(d1-d0)<100?{month:"short",day:"numeric"}:{month:"short",year:"2-digit"};
+  for(let i=0;i<=ticks;i++){let d=d0+(d1-d0)*i/ticks;ctx.textAlign=i===0?"left":i===ticks?"right":"center";ctx.fillText(new Date(Math.round(d)*864e5).toLocaleDateString("en-US",{...fmt,timeZone:"UTC"}),x(d),h-9)}
+  if(future.length>1){
+    ctx.fillStyle="#d9e9f7";ctx.beginPath();future.forEach((p,i)=>i?ctx.lineTo(x(p.d),y(p.hi)):ctx.moveTo(x(p.d),y(p.hi)));[...future].reverse().forEach(p=>ctx.lineTo(x(p.d),y(p.lo)));ctx.fill();
+    ctx.strokeStyle="#3f7fb5";ctx.lineWidth=3;ctx.setLineDash([8,6]);ctx.beginPath();future.forEach((p,i)=>i?ctx.lineTo(x(p.d),y(p.v)):ctx.moveTo(x(p.d),y(p.v)));ctx.stroke();ctx.setLineDash([]);
+    future.slice(1).forEach(p=>{ctx.fillStyle="#3f7fb5";ctx.beginPath();ctx.arc(x(p.d),y(p.v),4,0,Math.PI*2);ctx.fill()});
+  }
+  ctx.strokeStyle="#17865b";ctx.lineWidth=2.5;ctx.beginPath();hist.forEach((p,i)=>i?ctx.lineTo(x(p.d),y(p.v)):ctx.moveTo(x(p.d),y(p.v)));ctx.stroke();
+  let now=hist[hist.length-1];ctx.fillStyle="#17865b";ctx.beginPath();ctx.arc(x(now.d),y(now.v),5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#213547";ctx.textAlign="center";ctx.fillText("Today",x(now.d),y1-3);
+}
+// Decide: compare what the goals need with the predicted surplus and its low case.
+function renderGoalForecast(required){
+  let box=document.getElementById("goalForecast"),fc=buildForecast(transactions,todayISO());
+  box.className="notice";
+  if(!goals.length){box.textContent="Add a goal to get a forecast-based recommendation.";return}
+  if(!fc){box.textContent="Log some history to get a forecast-based recommendation.";return}
+  let p=fc.path[0],low=fc.sigma==null?null:p-fc.sigma,text=`Predicted surplus: ${money(p)}${low==null?"":`; low case: ${money(low)}`}. Goals need ${money(required)}. `;
+  if(required<=0)text+="Your goals are already funded.";
+  else if(p<=0){text+="A shortfall is predicted, so do not commit new savings yet.";box.className="notice warning"}
+  else if(low!=null&&low>=required)text+="Recommendation: commit the full amount. It is covered even in the low case.";
+  else if(p>=required){text+=low==null?"It fits the prediction, but there is too little history to judge a weak month.":`It fits a typical month but not a weak one. Cautious choice: auto-save ${money(Math.max(0,low))} and add the rest once the income arrives.`}
+  else{let left=goals.reduce((s,g)=>s+Math.max(0,g.target-g.saved),0);text+=`The full amount does not fit. At the predicted pace, the remaining ${money(left)} would take about ${Math.ceil(left/p)} months, so extend a timeline or lower a target.`;box.className="notice warning"}
+  if(fc.n<SELECT_AT)text+=" (Early estimate: limited history.)";
+  box.textContent=text;
+}
+function renderGoals(){let list=document.getElementById("goalList");if(!list)return;list.innerHTML=goals.map((g,i)=>{let pct=Math.min(100,g.saved/g.target*100),need=Math.max(0,g.target-g.saved)/g.months;return `<div class="goal"><div style="display:flex;justify-content:space-between;gap:8px"><b>${escapeHTML(g.name)}</b><b>${money(g.saved)} / ${money(g.target)}</b></div><div class="progress"><i style="width:${pct}%"></i></div><div class="small">${pct.toFixed(0)}% complete · ${money(need)} per month for ${g.months} months</div><button class="btn danger" style="margin-top:8px;padding:6px 10px" onclick="deleteGoal(${i})">Remove goal</button></div>`}).join("");
+let md=updateMonthly(),required=goals.reduce((s,g)=>s+Math.max(0,g.target-g.saved)/g.months,0),box=document.getElementById("goalCheck"),decision=document.getElementById("goalDecision");
+if(md.net<0){box.className="notice warning";box.textContent=`Your selected month's budget is short by ${money(-md.net)}. Before adding savings contributions, address this shortfall.`}
+else if(required<=md.net){box.className="notice";box.textContent=`Your goals require ${money(required)} total per month. Your selected month's net surplus is ${money(md.net)}, so the goals fit within that amount.`}
+else{box.className="notice warning";box.textContent=`Your goals require ${money(required)} total per month, but your selected month's net surplus is ${money(md.net)}. The gap is ${money(required-md.net)} per month.`}
+renderGoalForecast(required);
+decision.innerHTML=goals.length?`<div class="label">Total required across goals</div><div class="metric">${money(required)}<span class="small"> / month</span></div><div class="small">Based on remaining target amounts divided by each goal's timeline.</div>`:"";
+}
+function addGoal(){let name=document.getElementById("goalName").value.trim()||"My goal",target=num("goalTarget"),saved=num("goalSaved"),months=Math.max(1,Number(document.getElementById("goalMonths").value)||1);if(target<=0){say("goalMessage","Please enter a target amount greater than zero.",true);return}say("goalMessage",`Saved goal “${name}”.`);let g=goals.find(x=>x.name.toLowerCase()===name.toLowerCase());if(g)Object.assign(g,{target,saved,months});else goals.push({name,target,saved,months});save();renderGoals()}
+function deleteGoal(i){goals.splice(i,1);save();renderGoals()}
+function downloadTransactions(){let rows=[["date","type","category","amount_usd","hours_worked","description"],...transactions.map(t=>[t.date,t.type,t.category,t.amount,t.hours,t.note])];let csv=rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n"),blob=new Blob([csv],{type:"text/csv"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="smartspend_transactions.csv";a.click();URL.revokeObjectURL(url)}
+function updateAll(){save();let md=updateMonthly();updateOverview();renderGoals()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-selected","false")});document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");b.setAttribute("aria-selected","true");document.getElementById(b.dataset.page).classList.add("active");updateAll()}));
+document.getElementById("txType").addEventListener("change",updateCategoryOptions);
+document.getElementById("monthFilter").addEventListener("change",e=>{if(!e.target.value)e.target.value=todayISO().slice(0,7);updateAll()});
+document.getElementById("newCategory").addEventListener("keydown",e=>{if(e.key==="Enter")saveCategory();if(e.key==="Escape")closeCategoryForm()});
+document.getElementById("txType").addEventListener("change",closeCategoryForm);
+document.getElementById("currentSavings").addEventListener("input",updateAll);
+document.querySelectorAll(".ranges button").forEach(b=>b.addEventListener("click",()=>{range=b.dataset.range;document.querySelectorAll(".ranges button").forEach(x=>x.classList.toggle("active",x===b));renderHistory(num("currentSavings"))}));
+window.addEventListener("resize",()=>renderHistory(num("currentSavings")));
+document.getElementById("txDate").value=todayISO();
+document.getElementById("monthFilter").value=todayISO().slice(0,7);
+load();updateCategoryOptions();updateAll();
+</script>
+</body></html>
