@@ -37,7 +37,7 @@ This is a cautious, maximin-style rule. It is not a payoff-table analysis or a l
 ## Data
 - "data/simulated_history.csv" - the 14-month **simulated** history as of 2026-12-12.
 
-The website generates the 14 months before the current month, so dates move forward if it is opened later.
+The website generates the 14 months before the current month, so dates move if it is opened later.
 
 ## Limitations
 - No bank connection, account, database, or external AI service. The "model" is a small statistical procedure running in the browser.
